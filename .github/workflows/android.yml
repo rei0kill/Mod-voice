@@ -19,7 +19,9 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0 build-tools;34.0.0'
 
       - uses: gradle/actions/setup-gradle@v4
         with:
@@ -30,12 +32,9 @@ jobs:
           unzip -q MCVoice_P2P_Kit_Privado_v3.zip -d projeto
           printf 'android.useAndroidX=true\n' >> projeto/MCVoiceAndroid/gradle.properties
 
-      - name: Instalar SDK
-        run: sdkmanager "platforms;android-35" "build-tools;34.0.0"
-
       - name: Compilar APK
         working-directory: projeto/MCVoiceAndroid
-        run: gradle :app:assembleDebug --no-daemon
+        run: gradle :app:assembleDebug --no-daemon --stacktrace
 
       - uses: actions/upload-artifact@v4
         with:
